@@ -1,0 +1,17 @@
+# The user revised both rules. This specification is confirmed.
+function: reference_value
+inputs: {d: array, s: array}     # deviations and standard uncertainties in nm
+intermediates: {v: array, w: array}   # weights before and after normalization
+output: y                        # reference value in nm
+hints:
+  - {d: [10, 30], s: [10, 30]}   # example from the task description
+
+precondition:
+  - {id: P1, formula: "s > 0", source: null}
+
+postcondition:
+  - {id: R1, formula: "y == sum(w * d)", source: "step 1: weighted mean"}
+  - {id: R2, formula: "sum(w) == 1", source: "step 1: weighted mean"}
+  - {id: R3, formula: "v == min(1 / s**2, 4 * min(1 / s**2))", source: "step 3: inverse variance, capped at four times the smallest"}
+  - {id: R4, formula: "w == v / sum(v)", source: "step 1: weighted mean"}
+  - {id: R5, formula: "max(w) <= 4 * min(w)", source: "step 3: at most four times the weight of the other"}

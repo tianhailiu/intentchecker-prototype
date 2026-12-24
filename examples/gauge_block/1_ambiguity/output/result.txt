@@ -1,0 +1,10 @@
+$ intentcheck clarify examples/gauge_block/1_ambiguity/specification.yaml
+S1 (equal weights): consistent
+S2 (weights 1/s): consistent
+S3 (weights 1/s^2): consistent
+AMBIGUITY: one input, several allowed results
+  Input: d = (10, 30), s = (10, 30)
+    S1 (equal weights): 20
+    S2 (weights 1/s): 15
+    S3 (weights 1/s^2): 12
+Question: which result is intended?

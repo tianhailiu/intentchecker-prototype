@@ -1,0 +1,4 @@
+$ intentcheck clarify examples/unaligned_variable/specification.yaml
+UNALIGNED NAME
+    R2 uses 'u', which matches no declared quantity.
+Question: which quantity does this name stand for?

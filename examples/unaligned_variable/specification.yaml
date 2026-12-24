@@ -1,0 +1,12 @@
+# The formula in user_input.md uses u, but the text calls the uncertainties s.
+function: reference_value
+inputs: {d: array, s: array}
+intermediates: {w: array}
+output: y
+
+precondition:
+  - {id: P1, formula: "s > 0", source: null}
+
+postcondition:
+  - {id: R1, formula: "y == sum(w * d)", source: "text: weighted mean"}
+  - {id: R2, formula: "w == (1 / u**2) / sum(1 / u**2)", source: "formula"}

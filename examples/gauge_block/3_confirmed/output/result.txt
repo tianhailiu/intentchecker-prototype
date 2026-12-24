@@ -1,0 +1,5 @@
+$ intentcheck clarify examples/gauge_block/3_confirmed/specification.yaml
+S: consistent
+No ambiguity for arrays with up to 3 elements
+Please confirm the example: d = (10, 30), s = (10, 30) gives v = (0.00444444, 0.00111111), w = (0.8, 0.2), y = 14
+Please confirm the assumption P1: s > 0

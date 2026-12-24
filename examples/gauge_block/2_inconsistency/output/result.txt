@@ -1,0 +1,7 @@
+$ intentcheck clarify examples/gauge_block/2_inconsistency/specification.yaml
+INCONSISTENCY in S: no result satisfies all requirements
+  Input: d = (10, 30), s = (10, 30)
+  Conflicting requirements:
+    R3: w == (1 / s**2) / sum(1 / s**2)   [step 2: inverse variance weights]
+    R4: max(w) <= 2 * min(w)   [step 2: at most twice the weight of the other]
+Question: which of these requirements should change?

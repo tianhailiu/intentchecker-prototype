@@ -1,0 +1,10 @@
+$ intentcheck check examples/std_deviation/specification.yaml examples/std_deviation/code.py:population
+VIOLATED: examples/std_deviation/code.py:population
+  Input:    x = (10, 20)
+  Expected: 7.07107
+  Actual:   5
+  Found by: symbolic execution, replayed with floating-point numbers
+
+$ intentcheck check examples/std_deviation/specification.yaml examples/std_deviation/code.py:sample
+VERIFIED: examples/std_deviation/code.py:sample
+  for all valid inputs with up to 3 elements, in real arithmetic

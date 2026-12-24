@@ -1,0 +1,25 @@
+# Three formal readings of user_input.md. The task does not say how to weight, so R3 is an assumption.
+function: reference_value
+inputs: {d: array, s: array}     # deviations and standard uncertainties in nm
+intermediates: {w: array}        # normalized weights
+output: y                        # reference value in nm
+hints:
+  - {d: [10, 30], s: [10, 30]}   # example from the task description
+
+precondition:
+  - {id: P1, formula: "s > 0", source: null}
+
+postcondition:
+  - {id: R1, formula: "y == sum(w * d)", source: "step 1: weighted mean"}
+  - {id: R2, formula: "sum(w) == 1", source: "step 1: weighted mean"}
+
+candidates:
+  - name: S1 (equal weights)
+    postcondition:
+      - {id: R3, formula: "w == 1 / len(s)", source: null}
+  - name: S2 (weights 1/s)
+    postcondition:
+      - {id: R3, formula: "w == (1 / s) / sum(1 / s)", source: null}
+  - name: S3 (weights 1/s^2)
+    postcondition:
+      - {id: R3, formula: "w == (1 / s**2) / sum(1 / s**2)", source: null}

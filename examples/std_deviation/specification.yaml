@@ -1,0 +1,12 @@
+# The sample standard deviation divides the sum of squares by n - 1.
+function: spread
+inputs: {x: array}
+intermediates: {m: real}         # mean
+output: y
+min_length: 2
+hints:
+  - {x: [10, 20]}
+
+postcondition:
+  - {id: R1, formula: "m == sum(x) / len(x)", source: "sample standard deviation"}
+  - {id: R2, formula: "y == sqrt(sum((x - m)**2) / (len(x) - 1))", source: "sample standard deviation"}

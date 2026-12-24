@@ -1,0 +1,22 @@
+The code's own test passes: examples/gauge_block/4_code_check/generated_code.py:test_reference_value
+
+$ intentcheck check examples/gauge_block/3_confirmed/specification.yaml examples/gauge_block/4_code_check/generated_code.py:reference_value
+VIOLATED: examples/gauge_block/4_code_check/generated_code.py:reference_value
+  Input:    d = (10, 30), s = (10, 30)
+  Expected: 14
+  Actual:   15
+  Found by: symbolic execution, replayed with floating-point numbers
+
+$ intentcheck check examples/gauge_block/3_confirmed/specification.yaml examples/gauge_block/4_code_check/corrected_code.py:reference_value
+VERIFIED: examples/gauge_block/4_code_check/corrected_code.py:reference_value
+  for all valid inputs with up to 3 elements, in real arithmetic
+
+$ intentcheck contract examples/gauge_block/3_confirmed/specification.yaml examples/gauge_block/4_code_check/python_code.py:reference_value
+Contract written to contract_for_crosshair.py
+
+$ intentcheck check examples/gauge_block/3_confirmed/specification.yaml examples/gauge_block/4_code_check/python_code.py:reference_value
+VIOLATED: examples/gauge_block/4_code_check/python_code.py:reference_value
+  Input:    d = (769.001, 1), s = (0.001, 0.628906)
+  Expected: 615.401
+  Actual:   769.001
+  Found by: CrossHair
